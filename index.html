@@ -31,6 +31,9 @@
         <label class="upload-zone" for="imageInput" id="uploadZone">
           <span class="upload-icon">＋</span><strong>Adicionar imagem</strong><small>PNG, JPG ou WebP</small>
           <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+          <label class="upload-zone secondary-upload" for="backgroundInput"><span class="upload-icon">▧</span><strong>Escolher fundo</strong><small>Imagem atrás da área de vidro</small><input type="file" id="backgroundInput" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <label class="upload-zone secondary-upload" for="photoInput"><span class="upload-icon">▣</span><strong>Adicionar foto</strong><small>Foto independente e redimensionável</small><input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <label class="range-row photo-size-control" id="photoSizeControl" hidden><span>Tamanho da foto <output id="photoSizeVal">40%</output></span><input type="range" id="photoSize" min="10" max="100" value="40"></label>
         </label>
         <div class="section-title">CAMADA DE VIDRO</div>
         <div class="layer-card active"><span class="layer-thumb">◈</span><span><b>Glass Shape</b><small>Vidro líquido</small></span><span class="layer-eye">◉</span></div>
@@ -47,6 +50,7 @@
         <div class="stage-toolbar"><div><span class="live-dot"></span><b>PRÉ-VISUALIZAÇÃO</b><span class="muted" id="stageMode">· Fundo transparente</span></div><div class="stage-tools"><button class="tool-btn active" id="checkerBtn" title="Alternar transparência">▦</button><button class="tool-btn" id="centerBtn" title="Centralizar">⊙</button><select id="zoomSelect" aria-label="Zoom"><option value="fit">Ajustar</option><option value="1">100%</option><option value="1.5">150%</option></select></div></div>
         <div class="canvas-wrap checkerboard" id="canvasWrap">
           <canvas id="glassCanvas" aria-label="Prévia do vidro líquido"></canvas>
+          <img id="overlayPhoto" class="overlay-photo" alt="Foto adicionada" hidden>
           <div class="empty-hint" id="emptyHint"><span>◈</span><b>Seu vidro começa aqui</b><small>Escolha uma forma e ajuste o vidro nos controles ao lado.</small></div>
         </div>
         <div class="stage-footer"><span id="dimensionLabel">Prévia · 1200 × 1200</span><span>RGBA · Transparência real</span></div>
@@ -69,6 +73,11 @@
           <label class="range-row"><span>Brilho de borda <output id="glowVal">75%</output></span><input type="range" id="glow" min="0" max="100" value="75"></label>
           <label class="range-row"><span>Ruído <output id="noiseVal">12%</output></span><input type="range" id="noise" min="0" max="40" value="12"></label>
           <div class="color-row"><label for="tintColor">Tonalidade</label><input type="color" id="tintColor" value="#8edbff"><button id="clearTint" class="text-button">Neutro</button></div>
+        </div>
+        <div class="control-section"><div class="control-title">EFEITOS E INTERFACE <span>⌄</span></div>
+          <div class="toggle-control"><span>Brilho central da esfera</span><button class="switch-btn active" id="highlightToggle" type="button" aria-pressed="true">Ligado</button></div>
+          <div class="toggle-control"><span>Movimento gelatinoso</span><button class="switch-btn active" id="motionToggle" type="button" aria-pressed="true">Ligado</button></div>
+          <div class="toggle-control"><span>Modo de aparência</span><button class="switch-btn" id="themeToggle" type="button" aria-pressed="false">Claro</button></div>
         </div>
         <div class="control-section"><div class="control-title">EXPORTAÇÃO <span>⌄</span></div>
           <label class="select-row">Resolução<select id="exportSize"><option value="2048">2K · 2048 × 2048</option><option value="4096" selected>4K · 4096 × 4096</option><option value="3000">3000 × 3000</option></select></label>
